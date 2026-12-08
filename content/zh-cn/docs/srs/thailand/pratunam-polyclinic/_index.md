@@ -14,6 +14,8 @@ weight: 100
 
 所在诊所：水门综合诊所（Pratunam Poly Clinic，又译为 Pratunamkarphet / ประตูน้ำโพลีคลินิก），位于泰国曼谷水门地区。
 
+![水门综合诊所门口](./entrance.jpg)
+
 ## 费用概览
 
 - **性别重置手术（SRS）**：约 **72,000 泰铢**。
