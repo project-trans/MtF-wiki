@@ -19,6 +19,15 @@ weight: 100
 - 性别重置手术（SRS），据公开报道价格显著低于曼谷其他医院。
 - 隆胸手术等其他整形项目。
 
+## 就诊流程
+
+本站参照上海四一一医院篇的结构，将就诊经历划分为以下章节，目前均待真实经历补充：
+
+- [【术前】入诊所准备]({{< ref "pratunam-preoperative-preparation" >}})
+- [【术中】手术过程与病房环境]({{< ref "pratunam-hospitalization" >}})
+- [【术后】术后护理与缺点]({{< ref "pratunam-postoperative-care" >}})
+- [【总结】术后评价]({{< ref "pratunam-postoperative-evaluation" >}})
+
 ## 注意事项
 
 - 诊所不提供诊断证明方面的协助，需自行解决，详情参见[泰国旅行指南]({{< ref "thailand-tips" >}})。
