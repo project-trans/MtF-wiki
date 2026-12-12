@@ -9,7 +9,7 @@ description: GnRH 类似物在跨性别 HRT 中主要用于青春期阻断治疗
 
 ## 简介
 
-GnRH 类似物用于青春期阻断治疗，亦可用于青春期后跨性别女性（MtF）HRT 治疗中的抗雄类药物。其分为激动剂和拮抗剂两种，作用于脑垂体 GnRH 受体；虽然激动剂治疗初期激素水平上升，但持续治疗后，二者疗效相当，均控制激素在青春期前范围内[^1] [^2] [^3]。
+GnRH 类似物用于青春期阻断治疗，亦可作为青春期后跨性别女性（MtF）HRT 治疗中的抗雄激素药物；部分国家与医疗机构（如荷兰阿姆斯特丹自由大学医学中心 VUMC）正以 GnRH 类似物取代醋酸环丙孕酮（CPA）作为抗雄激素手段[^10] [^11] [^12]。其分为激动剂和拮抗剂两种，作用于脑垂体 GnRH 受体；虽然激动剂治疗初期激素水平上升，但持续治疗后，二者疗效相当，均控制激素在青春期前范围内[^1] [^2] [^3]。
 
 GnRH 类似物常规可应用于性早熟儿童的治疗，具有良好的可逆性和安全性。在跨性别儿童中，该治疗被比喻为「青春期的暂停键」，使青春期第二性征的发育暂停（如暂停乳房发育、阴毛生长、月经来潮，暂停阴茎阴囊增长和勃起，骨架女性化/男性化发育等），使未成年跨性别者有更多时间去探索自我、更加成熟地思考心理上的认同性别。若成年后仍希望进行性别转变，则可接以性别肯定激素治疗；若决定不进行转变，停药后原有青春期会重新启动。国外研究显示，该治疗可以改善跨性别青少年的性别焦虑相关心理健康[^1] [^2]。\
 但需注意的是，其并无直接改变性别认同的作用，对其他原发的心理病症（如性别焦虑）也无直接缓解或治疗作用，同时对部分已经发育的第二性征如喉结、嗓音、骨骼无逆转作用。
@@ -68,3 +68,6 @@ gender dysphoria in the UK [EB/OL]. *PLOS ONE*, 2021. <https://doi.org/10.1371/j
 [^7]: 王道斌. 广东集采成果加速落地，性早熟患儿治疗可及性提升新福音 [EB/OL]. *南方都市报*, 2026-02-04. <https://www.163.com/dy/article/KKUM0NSI05129QAF.html>
 [^8]: 福建省药械联合采购中心. 关于公布2022年福建省药品集中带量采购中选结果的通知 [EB/OL]. 福建省医疗保健局, 2022. <https://ybj.fujian.gov.cn/ztzl/yxcg/ggtz/202211/t20221114_6047117.htm>
 [^9]: 亳州市卫生健康委员会. 药品价格公示 [EB/OL]. <https://wjw.bozhou.gov.cn/XxgkContent/show/2436692.html>
+[^10]: Aly. Recent Developments on Cyproterone Acetate and Meningioma Risk Out of France and Implications for Transfeminine People [EB/OL]. *Transfeminine Science*, 2020. <https://transfemscience.org/articles/cpa-meningioma/> 中译本：《[法国关于醋酸环丙孕酮和脑膜瘤风险的研究的最新进展以及对女性倾向跨性别者的意义](https://tfsci.mtf.wiki/zh-cn/articles/cpa-meningioma/)》
+[^11]: *Wijzigingen medisch beleid hormoonbehandeling* [EB/OL]. Vrije Universiteit Medical Center, (2020-09). <https://web.archive.org/web/20220111204942/https://www.vumc.nl/zorg/expertisecentra-en-specialismen/kennis-en-zorgcentrum-genderdysforie/informatie-voor-patienten-kennis-en-zorgcentrum-genderdysforie/wijzigingen-medisch-beleid-hormoonbehandeling.htm> （历史资料）
+[^12]: Kennis- en Zorgcentrum voor Genderdysforie (KZcG). Hormoonbehandeling met estradiol [EB/OL]. Amsterdam UMC, (2026-04-15). <https://www.amsterdamumc.nl/nl/genderdysforie/patienteninformatie/hormoonbehandeling-met-estradiol> （VUMC 现行女性化激素治疗方案）

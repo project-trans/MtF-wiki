@@ -13,7 +13,7 @@ description: GnRH 類似物在跨性別 HRT 中用於青春期阻斷治療。
 
 ## 簡介
 
-GnRH 類似物用於青春期阻斷治療，亦可用於青春期後跨性別女性（MtF）HRT 治療中的抗雄類藥物。其分為激動劑和拮抗劑兩種，作用於腦垂體 GnRH 受體；雖然激動劑治療初期激素水平上升，但持續治療後，二者療效相當，均控制激素在青春期前範圍內 [^1] [^2] [^3]。
+GnRH 類似物用於青春期阻斷治療，亦可作為青春期後跨性別女性（MtF）HRT 治療中的抗雄激素藥物；部分國家與醫療機構（如荷蘭阿姆斯特丹自由大學醫學中心 VUMC）正以 GnRH 類似物取代醋酸環丙孕酮（CPA）作為抗雄激素手段 [^10] [^11] [^12]。其分為激動劑和拮抗劑兩種，作用於腦垂體 GnRH 受體；雖然激動劑治療初期激素水平上升，但持續治療後，二者療效相當，均控制激素在青春期前範圍內 [^1] [^2] [^3]。
 
 GnRH 類似物常規可應用於性早熟兒童的治療，具有良好的可逆性和安全性。在跨性別兒童中，該治療被比喻為「青春期的暫停鍵」，使青春期第二性徵的發育暫停（如暫停乳房發育、陰毛生長、月經來潮，暫停陰莖陰囊增長和勃起，骨架女性化/男性化發育等），使未成年跨性別者有更多時間去探索自我、更加成熟地思考心理上的認同性別。若成年後仍希望進行性別轉變，則可接以性別肯定激素治療；若決定不進行轉變，停藥後原有青春期會重新啟動。國外研究顯示，該治療可以改善跨性別青少年的性別焦慮相關心理健康 [^1] [^2]。\
 但需注意的是，其並無直接改變性別認同的作用，對其他原發的心理病癥（如性別焦慮）也無直接緩解或治療作用，同時對部分已經發育的第二性徵如喉結、嗓音、骨骼無逆轉作用。
@@ -61,3 +61,6 @@ gender dysphoria in the UK. *PLOS ONE*. <https://doi.org/10.1371/journal.pone.02
 [^7]: 王道斌. (2026-02-04). 廣東集採成果加速落地，性早熟患兒治療可及性提升新福音. *南方都市報*. <https://www.163.com/dy/article/KKUM0NSI05129QAF.html>
 [^8]: 福建省藥械聯合採購中心. (2022). 關於公佈2022年福建省藥品集中帶量採購中選結果的通知. *福建省醫療保健局*. <https://ybj.fujian.gov.cn/ztzl/yxcg/ggtz/202211/t20221114_6047117.htm>
 [^9]: 亳州市衛生健康委員會. 藥品價格公示. <https://wjw.bozhou.gov.cn/XxgkContent/show/2436692.html>
+[^10]: Aly. (2020). Recent Developments on Cyproterone Acetate and Meningioma Risk Out of France and Implications for Transfeminine People. *Transfeminine Science*. <https://transfemscience.org/articles/cpa-meningioma/> 中譯本：《[法國關於醋酸環丙孕酮和腦膜瘤風險的研究的最新進展以及對女性傾向跨性別者的意義](https://tfsci.mtf.wiki/zh-cn/articles/cpa-meningioma/)》
+[^11]: Vrije Universiteit Medical Center. (2020-09). *Wijzigingen medisch beleid hormoonbehandeling*. <https://web.archive.org/web/20220111204942/https://www.vumc.nl/zorg/expertisecentra-en-specialismen/kennis-en-zorgcentrum-genderdysforie/informatie-voor-patienten-kennis-en-zorgcentrum-genderdysforie/wijzigingen-medisch-beleid-hormoonbehandeling.htm> （歷史資料）
+[^12]: Kennis- en Zorgcentrum voor Genderdysforie (KZcG). (2026-04-15). Hormoonbehandeling met estradiol. Amsterdam UMC. <https://www.amsterdamumc.nl/nl/genderdysforie/patienteninformatie/hormoonbehandeling-met-estradiol> （VUMC 現行女性化激素治療方案）
