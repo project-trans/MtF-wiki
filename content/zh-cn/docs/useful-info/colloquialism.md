@@ -76,7 +76,7 @@ GD 即为 Gender Dysphoria 的缩写，意为性别不安、性别焦虑（[百�
 
 ## 魔法党
 
-指国产 GalGame [~~破防~~恋爱绮谭~不存在的夏天~](https://zh.moegirl.org.cn/恋爱绮谭)（[Steam](https://store.steampowered.com/app/1345740)）中的 MtF 女主角 [苏半夏](https://zh.moegirl.org.cn/苏半夏)。
+指国产 GalGame [~~破防~~恋爱绮谭\~不存在的夏天\~](https://zh.moegirl.org.cn/恋爱绮谭)（[Steam](https://store.steampowered.com/app/1345740)）中的 MtF 女主角 [苏半夏](https://zh.moegirl.org.cn/苏半夏)。
 
 <p class="text-center">
     我啊，希望自己能做一个普通的女孩子。
