@@ -1,13 +1,26 @@
 name: Pull Request Labeler
 
+# GitHub 已默认封锁 pull_request_target(2026-12-02)，改用 pull_request 触发。
+# fork PR 的 GITHUB_TOKEN 只读、无法打标签，因此改用仓库已配置的
+# Bot App token（BOT_APP_ID / BOT_APP_SECRET）。
 on:
-  - pull_request_target
+  - pull_request
+
+permissions:
+  contents: read
 
 jobs:
   triage:
-    permissions:
-      contents: read
-      pull-requests: write
     runs-on: ubuntu-latest
     steps:
+      - name: 生成 GitHub App Token
+        id: auth
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ vars.BOT_APP_ID }}
+          private-key: ${{ secrets.BOT_APP_SECRET }}
+          owner: ${{ github.repository_owner }}
+
       - uses: actions/labeler@v5
+        with:
+          repo-token: ${{ steps.auth.outputs.token }}

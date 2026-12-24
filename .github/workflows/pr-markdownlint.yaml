@@ -1,22 +1,92 @@
 name: 'pr-markdownlint'
 
+# GitHub 已默认封锁 pull_request_target(2026-12-02)，改用 pull_request 触发：
+# - pull_request 事件天然检出 PR 的 merge ref，无需再 gh pr checkout
+# - fork PR 的 GITHUB_TOKEN 只读，无法发表 review，因此改用仓库已配置的
+#   Bot App token（BOT_APP_ID / BOT_APP_SECRET）进行 approve 与请求修改
 on:
-  pull_request_target:
+  pull_request:
     paths: ['**/*.md']
 
 permissions:
   contents: read
-  pull-requests: write
 
 jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - name: Fetch PR branch from fork
-        run: gh pr checkout ${{ github.event.number }}
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - uses: project-trans/pr-markdownlint-action@master
+
+      - name: 生成 GitHub App Token
+        id: auth
+        uses: actions/create-github-app-token@v2
         with:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          app-id: ${{ vars.BOT_APP_ID }}
+          private-key: ${{ secrets.BOT_APP_SECRET }}
+          owner: ${{ github.repository_owner }}
+
+      - name: 获取 Bot 登录名
+        id: bot
+        env:
+          GH_TOKEN: ${{ steps.auth.outputs.token }}
+        run: echo "login=$(gh api /user --jq .login)" >> "$GITHUB_OUTPUT"
+
+      - uses: DeterminateSystems/nix-installer-action@main
+
+      - name: Warm up markdownlint-cli2
+        run: nix run nixpkgs#markdownlint-cli2 -- --version
+
+      - name: Run markdownlint
+        id: markdownlint
+        shell: bash
+        run: |
+          set +e
+          OUTPUT=$(nix run nixpkgs#markdownlint-cli2 -- "**/*.md" --fix 2>&1)
+          EXIT_CODE=$?
+          echo "exit_code=$EXIT_CODE" >> "$GITHUB_OUTPUT"
+          {
+            echo 'output<<EOF'
+            echo "$OUTPUT"
+            echo 'EOF'
+          } >> "$GITHUB_OUTPUT"
+          exit $EXIT_CODE
+
+      - uses: tj-actions/verify-changed-files@v20
+        id: verify-changed-files
+        if: always()
+        with:
+          fail-if-changed: 'true'
+
+      - name: Check if already approved by bot
+        id: check-approved
+        if: success() && steps.verify-changed-files.outcome == 'success'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ steps.auth.outputs.token }}
+        run: |
+          LATEST_STATE=$(gh pr view ${{ github.event.number }} --json reviews \
+            --jq '[.reviews[] | select(.author.login == "${{ steps.bot.outputs.login }}")] | last | .state')
+          echo "latest_state=$LATEST_STATE" >> "$GITHUB_OUTPUT"
+
+      - name: Approve PR if markdownlint passed
+        if: success() && steps.verify-changed-files.outcome == 'success' && steps.check-approved.outputs.latest_state != 'APPROVED'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ steps.auth.outputs.token }}
+        run: |
+          gh pr review ${{ github.event.number }} --approve --body \
+            'markdownlint passed, styles LGTM!'
+
+      - uses: parkerbxyz/suggest-changes@v3
+        if: failure() && steps.verify-changed-files.outcome == 'failure'
+        with:
+          token: ${{ steps.auth.outputs.token }}
+          comment: |
+            Please commit the suggested changes from markdownlint.
+
+            markdownlint output:
+
+            ```
+            ${{ steps.markdownlint.outputs.output }}
+            ```
+          event: 'REQUEST_CHANGES'

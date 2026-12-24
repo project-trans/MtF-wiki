@@ -1,0 +1,181 @@
+name: Preview PR Deploy
+
+# 由 Preview PR Build（pull_request 触发器工作流）通过 workflow_run 接管，
+# 在基础仓库上下文中运行，可以使用 secrets 部署 PR 预览。
+# 原 pr-preview-action 依赖 github.event.pull_request.number，在
+# workflow_run 上下文中不可用，因此内联其发评论的逻辑并显式传入 PR 编号。
+on:
+  workflow_run:
+    workflows: ['Preview PR Build']
+    types: [completed]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  deploy:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: 解析 PR 编号
+        id: pr
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HEAD_USER: ${{ github.event.workflow_run.head_repository.owner.login }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          PR_NUMBER=$(gh api \
+            "repos/${{ github.repository }}/pulls?state=open&head=${HEAD_USER}:${HEAD_BRANCH}&per_page=20" \
+            --jq "[.[] | select(.head.sha == \"$HEAD_SHA\")][0].number")
+          if [ -z "$PR_NUMBER" ] || [ "$PR_NUMBER" = "null" ]; then
+            echo "::error::未找到与提交 ${HEAD_SHA} 关联的开放 PR"
+            exit 1
+          fi
+          echo "number=$PR_NUMBER" >> "$GITHUB_OUTPUT"
+
+      - name: 克隆 Next-MtF-wiki 仓库
+        uses: actions/checkout@v6
+        with:
+          repository: project-trans/Next-MtF-wiki
+          fetch-depth: 0
+          submodules: true
+
+      - name: 更新 source submodule 为 PR 的 ref 版本
+        env:
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
+        run: |
+          cd source
+          git remote set-url origin https://github.com/${{ github.repository }}.git
+          git fetch origin +refs/pull/${PR_NUMBER}/merge
+          git checkout -qf FETCH_HEAD
+          cd ..
+          git add source
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update source submodule to PR #${PR_NUMBER}" || true
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '26'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate timestamp
+        id: gen_ts
+        run: echo "TIMESTAMP=$(date -u +'%Y-%m-%dT%H:%M:%SZ')" >> $GITHUB_OUTPUT
+
+      - name: Build project
+        run: pnpm run build
+        env:
+          NEXT_PUBLIC_SITE_URL: '/'
+          NEXT_PUBLIC_ROBOTS_ALLOW: 'false'
+          NEXT_PUBLIC_INCLUDE_SITEMAP: 'false'
+          NEXT_PUBLIC_DEPLOY_TIME: ${{ steps.gen_ts.outputs.TIMESTAMP }}
+          NEXT_PUBLIC_SERVER_BUILD_INDEX: 'true'
+          NEXT_PUBLIC_BANNER_TEXT: 'banner-text-disclaimer-preview'
+          NEXT_PUBLIC_EDIT_LINK_GITHUB_URL: "https://github.com/project-trans/MtF-wiki/tree/master/"
+          NEXT_PUBLIC_OG_BASE_URL: "https://mtf.wiki/"
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Deploy to Cloudflare Pages
+        id: deploy
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_PAGES_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_PAGES_ACCOUNT }}
+          command: pages deploy --project-name=mtfwiki-preview
+          workingDirectory: apps/wiki
+          packageManager: pnpm
+
+      - name: 生成 GitHub App Token
+        id: auth
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ vars.BOT_APP_ID }}
+          private-key: ${{ secrets.BOT_APP_SECRET }}
+          owner: ${{ github.repository_owner }}
+
+      - name: 列出 PR 修改的页面并生成预览链接
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
+          PREVIEW_URL: ${{ steps.deploy.outputs.deployment-url }}
+        run: |
+          # 与 pr-preview-action 保持一致：列出 PR 文件，
+          # 仅保留 .md 文件，去掉 content 前缀与 .md/_index/index 后缀
+          files=$(gh api \
+            -H "Accept: application/vnd.github+json" \
+            /repos/${{ github.repository }}/pulls/${PR_NUMBER}/files \
+            | jq -r '.[].filename')
+
+          IFS=',' read -ra SUFFIXES <<< ".md,_index,index"
+
+          for file in $files; do
+            if [[ $file == *.md ]]; then
+              modified_file="${file#content}" # 删除路径前缀
+
+              for suffix in "${SUFFIXES[@]}"; do
+                if [[ "$modified_file" == *"$suffix" ]]; then
+                  modified_file="${modified_file%$suffix}"
+                fi
+              done
+
+              file_url="${PREVIEW_URL}${modified_file}"
+              all_file_urls="${all_file_urls}\n${file_url}"
+            fi
+          done
+
+          echo "all_file_urls=${all_file_urls}" >> "$GITHUB_ENV"
+
+      - name: pr preview action
+        uses: actions/github-script@v6
+        env:
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
+          PREVIEW_URL: ${{ steps.deploy.outputs.deployment-url }}
+        with:
+          github-token: ${{ steps.auth.outputs.token }}
+          script: |
+            const prNumber = parseInt(process.env.PR_NUMBER, 10);
+            const allFileUrls = (process.env.all_file_urls || '').replace(/\\n/g, '\n');
+            const reviewBody = `🚀 预览部署完成！访问链接: ${process.env.PREVIEW_URL}\n\n✨ 本 PR 修改了以下页面: ✨${allFileUrls}\n`;
+
+            // 获取现有 review
+            const { data: reviews } = await github.rest.pulls.listReviews({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: prNumber,
+            });
+
+            // 查找已有的评论 review
+            const existingReview = reviews.find(review =>
+              review.body.includes('🚀 预览部署完成！'));
+
+            if (existingReview) {
+              // 如果已经有 review，更新它
+              await github.rest.pulls.updateReview({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                pull_number: prNumber,
+                review_id: existingReview.id,
+                body: reviewBody,
+              });
+            } else {
+              // 如果没有 review，创建新的 review
+              await github.rest.pulls.createReview({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                pull_number: prNumber,
+                body: reviewBody,
+                event: "COMMENT",
+              });
+            }
